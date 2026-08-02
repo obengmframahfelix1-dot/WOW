@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phelix ❤️ Bridget</title>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Poppins', sans-serif;
+  background:#000000;
+  color:#ffffff;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px 18px;
+  position:relative;
+}
+.card{
+  width:min(760px,100%);
+  background:rgba(20,20,20,0.95);
+  border:1px solid rgba(230,195,135,0.2);
+  border-radius:28px;
+  padding:42px 26px;
+  text-align:center;
+  box-shadow:0 25px 80px rgba(0,0,0,0.9);
+  backdrop-filter:blur(10px);
+}
+.hidden{display:none!important}
+
+.couple-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3.2rem, 10vw, 5.5rem);
+  color: #e6c387;
+  text-shadow: 0 0 10px rgba(230, 195, 135, 0.2);
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+h1{font-size:clamp(2.2rem,8vw,4.5rem);margin-bottom:12px;color:#ffffff}
+h2{font-size:clamp(1.7rem,6vw,2.8rem);margin-bottom:18px;color:#e6c387}
+p{font-size:1.05rem;line-height:1.8;color:#d1d1d1}
+.subtitle{font-size:1.2rem;margin:14px auto 28px;max-width:580px;color:#b0b0b0}
+button{
+  border:0;
+  border-radius:999px;
+  padding:14px 24px;
+  margin:8px;
+  font-size:1rem;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.25s;
+}
+button:hover{transform:translateY(-3px) scale(1.03)}
+.primary{background:#e6c387;color:#000000}
+.secondary{background:#ffffff;color:#000000}
+.ghost{background:transparent;color:#ffffff;border:1px solid #e6c387}
+.heart{font-size:5rem;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.animate{animation:fadeUp .8s ease both}
+
+/* Story Section */
+.story{
+  text-align:left;
+  margin:22px auto;
+  max-width:620px;
+}
+.story div{
+  padding:15px 18px;
+  margin:14px 0;
+  border-left:3px solid #e6c387;
+  background:rgba(255,255,255,0.03);
+  border-radius:0 14px 14px 0;
+}
+.story b {
+  color: #e6c387;
+  font-size: 1.1rem;
+}
+
+.section-title{
+  font-size:1.1rem;
+  margin:25px 0 12px;
+  color:#e6c387;
+  text-align:left;
+  font-weight:bold;
+}
+
+/* Pre-loaded Grid Displays */
+.photos{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  margin:15px auto;
+  max-width:650px;
+}
+.videos-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin:15px auto;
+  max-width:650px;
+}
+.media-card{
+  aspect-ratio:1/1;
+  border-radius:14px;
+  border:1px solid rgba(230,195,135,0.4);
+  background:rgba(255,255,255,0.02);
+  position:relative;
+  overflow:hidden;
+}
+.media-card img, .media-card video {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+/* Game Canvas & Quiz Styles */
+#gameCanvas {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid #e6c387;
+  border-radius: 18px;
+  touch-action: none;
+  max-width: 100%;
+  margin: 15px auto;
+}
+.quiz-container {
+  text-align: left;
+  max-width: 550px;
+  margin: 20px auto;
+  background: rgba(255,255,255,0.02);
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(230,195,135,0.2);
+}
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  border: 1px solid rgba(230,195,135,0.4);
+  margin: 8px 0;
+  padding: 12px 18px;
+  border-radius: 12px;
+}
+
+.score{
+  font-size:4.5rem;
+  font-weight:bold;
+  color:#e6c387;
+  margin:12px;
+}
+.bar{
+  height:12px;
+  max-width:520px;
+  margin:18px auto;
+  background:#1a1a1a;
+  border-radius:20px;
+  overflow:hidden;
+}
+.fill{
+  width:0%;
+  height:100%;
+  background:#e6c387;
+  border-radius:20px;
+  transition:width 2s ease;
+}
+#noBtn{position:relative}
+#message{
+  max-width:620px;
+  margin:0 auto 20px;
+  white-space:pre-line;
+}
+.footer{margin-top:28px;font-size:.85rem;color:#777777}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.float-heart{
+  position:absolute;
+  bottom:-40px;
+  animation:floatUp 4s linear forwards;
+  font-size:24px;
+}
+@keyframes floatUp{
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+@media(max-width:600px){
+ .card{padding:28px 14px}
+ .photos{grid-template-columns:repeat(3,1fr)}
+ .videos-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:400px){
+ .photos{grid-template-columns:repeat(2,1fr)}
+ .videos-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+
+<!-- Screen 1: Welcome -->
+<section class="page" id="screen1">
+  <div class="card animate">
+    <div class="heart">❤️</div>
+    <div class="couple-names">Phelix & Bridget</div>
+    <p class="subtitle">There is something special I've been meaning to ask you...</p>
+    <button class="primary" onclick="next(2)">Open My Message 💌</button>
+    <div class="footer">A little something made especially for you.</div>
+  </div>
+</section>
+
+<!-- Screen 2: Our Story & Media -->
+<section class="page hidden" id="screen2">
+  <div class="card animate">
+    <h2>Our Story... ❤️</h2>
+    <div class="story">
+      <div>
+        <b>Act 1: The "Enemies" Phase ⚔️</b><br>
+        If anyone told us back then that we'd end up here, we would have laughed! We started off clashing, arguing over the smallest things, and getting on each other's nerves.
+      </div>
+      <div>
+        <b>Act 2: The Plot Twist — Becoming Friends 🤝</b><br>
+        Somewhere between the banter, the arguments, and the teasing, something shifted. The walls came down, and before we knew it, we actually started looking forward to talking every day.
+      </div>
+      <div>
+        <b>Act 3: The Best Friend Stage 🔒</b><br>
+        You became my go-to person. My sanctuary, my favorite secret-keeper, and the one person who could turn my worst day into continuous laughter. 
+      </div>
+      <div>
+        <b>Act 4: The Realization ✨</b><br>
+        I realized that you weren't just my best friend anymore. You became my peace, my home, and the person I want to choose over and over again.
+      </div>
+    </div>
+    
+ <!-- Pre-loaded 5 Photo Slots -->
+    <div class="section-title">📸 Memories We've Shared</div>
+    <div class="photos">
+      <div class="media-card"><img src="p1.jpeg" alt="Photo 1"></div>
+      <div class="media-card"><img src="p2.jpeg" alt="Photo 2"></div>
+      <div class="media-card"><img src="p3.jpeg" alt="Photo 3"></div>
+      <div class="media-card"><img src="p4.jpeg" alt="Photo 4"></div>
+      <div class="media-card"><img src="p5.jpeg" alt="Photo 5"></div>
+    </div>
+    <!-- Pre-loaded Video Slots - Matched to image_1.png -->
+    <div class="section-title">🎥 Our Favorite Moments</div>
+    <div class="videos-grid">
+      <div class="media-card"><video src="video (1).mp4" controls preload="metadata"></video></div>
+      <div class="media-card"><video src="video (2).mp4" controls preload="metadata"></video></div>
+      <div class="media-card"><video src="video (3).mp4" controls preload="metadata"></video></div>
+      <div class="media-card"><video src="video (4).mp4" controls preload="metadata"></video></div>
+      <div class="media-card"><video src="video (5).mp4" controls preload="metadata"></video></div>
+      <div class="media-card"><video src="video (6).mp4" controls preload="metadata"></video></div>
+      <div class="media-card"><video src="video (7).mp4" controls preload="metadata"></video></div>
+      <div class="media-card"><video src="video (8).mp4" controls preload="metadata"></video></div>
+    </div>
+
+    <button class="primary" style="margin-top: 20px;" onclick="next(3)">Let's Play A Quick Game! 🎮</button>
+  </div>
+</section>
+
+<!-- Screen 3: Mini Games -->
+<section class="page hidden" id="screen3">
+  <div class="card animate">
+    <h2>Game Time! 🎮</h2>
+    <p>Choose a game to play before we check our compatibility score:</p>
+    
+    <div>
+      <button class="secondary" onclick="startHeartCatch()">Catch The Hearts 💕</button>
+      <button class="secondary" onclick="startQuiz()">Quick Quiz 🧠</button>
+    </div>
+
+    <!-- Heart Catch Canvas Area -->
+    <div id="gameArea" class="hidden">
+      <h3 style="margin-top:15px;">Catch All The Hearts!</h3>
+      <p style="font-size:0.9rem;">Move your finger / mouse to control the basket!</p>
+      <canvas id="gameCanvas" width="320" height="260"></canvas>
+      <p id="gameScore" style="font-weight:bold;">Score: 0 | Time Left: 15s</p>
+        </div>
+
+    <!-- Quiz Area -->
+    <div id="quizArea" class="hidden">
+      <div class="quiz-container">
+        <h3 id="quizQuestion">Question Here</h3>
+        <div id="quizOptions"></div>
+        <p id="quizFeedback" style="margin-top:10px; font-weight:bold; color:#e6c387;"></p>
+      </div>
+    </div>
+
+    <button class="primary" style="margin-top:20px;" onclick="next(4)">Run Compatibility Test 🧮</button>
+  </div>
+</section>
+
+<!-- Screen 4: Calculation -->
+<section class="page hidden" id="screen4">
+  <div class="card animate">
+    <h2>Calculating Compatibility...</h2>
+    <p>Scanning enemy-to-friends transition...</p>
+    <p>Analyzing late-night conversations...</p>
+    <p>Measuring ability to annoy each other...</p>
+    <p>Checking "I miss you" frequency...</p>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="score" id="score">0%</div>
+    <p id="result">Please wait...</p>
+    <button class="primary hidden" id="continueBtn" onclick="next(5)">See The Results ❤️</button>
+  </div>
+</section>
+
+<!-- Screen 5: Compatibility Results -->
+<section class="page hidden" id="screen5">
+  <div class="card animate">
+    <div class="heart">💗</div>
+    <h2>The Results Are In</h2>
+    <div class="score">100%</div>
+    <p class="subtitle">Best Friend Compatibility: <b>100%</b><br>
+    Ability to Make Each Other Laugh: <b>100%</b><br>
+    Potential to Create Beautiful Memories: <b>∞%</b></p>
+    <p><b>System conclusion:</b><br>From enemies to best friends... Bridget is officially Phelix's favourite person.</p>
+    <button class="primary" onclick="next(6)">One Last Thing... 💌</button>
+  </div>
+</section>
+
+<!-- Screen 6: Final Proposal -->
+<section class="page hidden" id="screen6">
+  <div class="card animate">
+    <h2>Bridget ❤️</h2>
+    <p id="message">We went from arguing like enemies, to becoming unexpected friends, to you becoming my absolute best friend and safest space.
+
+You're my peace, my partner, my ride-or-die, and my favorite notification.
+
+So Bridget... will you take this next step with me and officially be my girlfriend? ❤️💍</p>
+    <div>
+      <button class="primary" onclick="yes()">YES ❤️</button>
+      <button class="secondary" onclick="yes()">YES, OBVIOUSLY 😂❤️</button>
+      <button class="ghost" id="noBtn" onmouseover="moveNo()" onclick="moveNo()">Let me think 🤔</button>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 7: Celebration -->
+<section class="page hidden" id="screen7">
+  <div class="card animate">
+    <div class="heart">🥹❤️</div>
+    <h1>IT'S OFFICIAL!</h1>
+    <div class="couple-names">Phelix & Bridget</div>
+    <p class="subtitle">From enemies, to best friends, to officially mine.</p>
+    <p>Thank you for choosing me. Now let's make this story one we'll never forget. ❤️</p>
+    <button class="primary" onclick="celebrate()">Celebrate Us 🎉</button>
+    <div class="footer">Proposal accepted. Relationship.exe successfully installed 😂❤️</div>
+  </div>
+</section>
+
+<script>
+function next(n){
+  document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+  document.getElementById('screen'+n).classList.remove('hidden');
+  window.scrollTo(0,0);
+  if(n===4) runTest();
+}
+
+function runTest(){
+  let score=0, fill=document.getElementById('fill'), scoreEl=document.getElementById('score'), result=document.getElementById('result'), btn=document.getElementById('continueBtn');
+  fill.style.width='0%'; scoreEl.textContent='0%'; btn.classList.add('hidden');
+  let timer=setInterval(()=>{
+    score+=5;
+    fill.style.width=score+'%';
+    scoreEl.textContent=score+'%';
+    if(score>=100){
+      clearInterval(timer);
+      result.innerHTML='Analysis complete. <b>Result: You two are dangerously compatible. 😂❤️</b>';
+      btn.classList.remove('hidden');
+      burst(18);
+    }
+  },70);
+}
+
+function yes(){ next(7); burst(70); }
+
+function moveNo(){
+  const b=document.getElementById('noBtn');
+  b.style.position='fixed';
+  b.style.left=Math.random()*70+15+'%';
+  b.style.top=Math.random()*70+15+'%';
+}
+
+function burst(count){
+  const box=document.getElementById('hearts');
+  for(let i=0;i<count;i++){
+    const h=document.createElement('span');
+    h.className='float-heart';
+    h.textContent=['❤️','💕','💗','💖','✨','🥹'][Math.floor(Math.random()*6)];
+    h.style.left=Math.random()*100+'%';
+    h.style.animationDuration=(2+Math.random()*3)+'s';
+    h.style.fontSize=(18+Math.random()*28)+'px';
+    box.appendChild(h);
+    setTimeout(()=>h.remove(),5500);
+  }
+}
+
+function celebrate(){burst(100);}
+
+/* --- GAME 1: HEART CATCHER --- */
+let gameInterval, heartTimer, gameScore=0, timeLeft=15;
+function startHeartCatch(){
+  document.getElementById('quizArea').classList.add('hidden');
+  document.getElementById('gameArea').classList.remove('hidden');
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  
+  gameScore = 0; timeLeft = 15;
+  let basketX = canvas.width / 2 - 25;
+  let hearts = [];
+
+  function updateTouch(e) {
+    const rect = canvas.getBoundingClientRect();
+    const touchX = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    basketX = Math.max(0, Math.min(canvas.width - 50, touchX - 25));
+  }
+  canvas.addEventListener('mousemove', updateTouch);
+  canvas.addEventListener('touchmove', updateTouch);
+
+  clearInterval(gameInterval);
+  clearInterval(heartTimer);
+
+  heartTimer = setInterval(()=>{
+    hearts.push({x: Math.random()*(canvas.width-20), y:0, speed:2+Math.random()*2});
+  }, 500);
+
+  let timerCountdown = setInterval(()=>{
+    timeLeft--;
+    document.getElementById('gameScore').innerText = `Score: ${gameScore} | Time Left: ${timeLeft}s`;
+    if(timeLeft<=0){
+      clearInterval(gameInterval);
+      clearInterval(heartTimer);
+      clearInterval(timerCountdown);
+      document.getElementById('gameScore').innerText = `🎉 Final Score: ${gameScore}! You passed!`;
+    }
+  }, 1000);
+
+  gameInterval = setInterval(()=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = '#e6c387';
+    ctx.fillRect(basketX, canvas.height-20, 50, 15);
+
+    for(let i=0; i<hearts.length; i++){
+      let h = hearts[i];
+      h.y += h.speed;
+      ctx.font = '18px serif';
+      ctx.fillText('❤️', h.x, h.y);
+
+      if(h.y >= canvas.height-25 && h.x >= basketX-10 && h.x <= basketX+50){
+        gameScore += 1;
+        hearts.splice(i, 1);
+        document.getElementById('gameScore').innerText = `Score: ${gameScore} | Time Left: ${timeLeft}s`;
+      } else if(h.y > canvas.height){
+        hearts.splice(i, 1);
+      }
+    }
+  }, 1000/60);
+}
+
+/* --- GAME 2: QUIZ --- */
+const quizData = [
+  {
+    q: "Who is Phelix's absolute favorite person?",
+    options: ["Bridget", "Bridget again", "Definitely Bridget"],
+    correct: 0
+  },
+  {
+    q: "What was our biggest transformation?",
+    options: ["From clashing to caring", "From enemies to best friends", "Both ❤️"],
+    correct: 2
+  },
+  {
+    q: "Are you ready for the final result?",
+    options: ["Yes!", "100% Yes!", "Take me there!"],
+    correct: 0
+  }
+];
+let currentQuiz = 0;
+
+function startQuiz(){
+  document.getElementById('gameArea').classList.add('hidden');
+  document.getElementById('quizArea').classList.remove('hidden');
+  currentQuiz = 0;
+  showQuizQuestion();
+}
+
+function showQuizQuestion(){
+  const q = quizData[currentQuiz];
+  document.getElementById('quizQuestion').innerText = q.q;
+  document.getElementById('quizFeedback').innerText = "";
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = "";
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = "quiz-option";
+    btn.innerText = opt;
+    btn.onclick = () => {
+      document.getElementById('quizFeedback').innerText = "Correct! ❤️";
+      setTimeout(() => {
+        currentQuiz++;
+        if(currentQuiz < quizData.length){
+          showQuizQuestion();
+        } else {
+          document.getElementById('quizQuestion').innerText = "Quiz Completed! 🎉";
+          opts.innerHTML = "<p>You scored 100%! Ready for the test results!</p>";
+        }
+      }, 700);
+    };
+    opts.appendChild(btn);
+  });
+}
+</script>
+</body>
+</html>
